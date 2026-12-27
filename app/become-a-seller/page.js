@@ -10,6 +10,5 @@ export default function Seller() {
   if (!s) { location.href = '/login?next=/become-a-seller'; return null; }
   const submit = async (e) => { e.preventDefault(); try { await api('/seller/apply', { method: 'POST', body: f }); toast.success('Application submitted'); app.reload(); } catch (x) { toast.error(x.message); } };
   return (<div className="mx-auto my-12 max-w-xl px-4"><h1 className="h2">Become a Seller</h1>
-    {app.data && <p className="mb-4 rounded-lg bg-teal-50 p-3">Application status: <b className="uppercase">{app.data.status}</b></p>}
-    {s.user.role === 'buyer' && app.data?.status !== 'pending' && <form onSubmit={submit} className="space-y-3 rounded-xl border bg-white p-6"><input className="inp" required placeholder="Store name" onChange={on('storeName')} /><textarea className="inp" required placeholder="Store description" onChange={on('storeDescription')} /><input className="inp" required placeholder="Contact email / phone" onChange={on('contact')} /><input className="inp" placeholder="Portfolio website (optional)" onChange={on('website')} /><button className="btn btn-primary">Submit application</button></form>}</div>);
-}
+    {s.user.role !== 'buyer' && <p className="mb-4 rounded-xl border bg-white p-6">Only buyer accounts can apply. You are logged in as <b>{s.user.role}</b>.</p>}
+    {app.data && <p className="mb-4 rounded-lg bg-teal-50 p-3">Application
