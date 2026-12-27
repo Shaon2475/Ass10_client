@@ -12,7 +12,7 @@ export default function Navbar() {
         <Link href="/" className="text-xl font-extrabold text-teal-600">◈ PixelMart</Link>
         <button aria-label="Menu" className="btn btn-ghost btn-sm md:hidden" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
         <div className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-3 pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-5 md:pt-0`}>
-          {L('/', 'Home')}{L('/explore', 'Explore Products')}{L('/become-a-seller', 'Become a Seller')}{L('/compare', 'Compare')}{L('/cart', `Cart (${cart.items.length})`)}
+          {L('/', 'Home')}{L('/explore', 'Explore Products')}{(u?.role || 'buyer') === 'buyer' && L('/become-a-seller', 'Become a Seller')}{L('/compare', 'Compare')}{L('/cart', `Cart (${cart.items.length})`)}
           {u ? (<>{L(`/dashboard/${u.role || 'buyer'}`, 'Dashboard')}{L('/profile', 'Profile')}<button className="btn btn-primary btn-sm" onClick={() => authClient.signOut().then(() => (location.href = '/'))}>Logout</button></>)
             : (<>{L('/login', 'Login')}<Link className="btn btn-primary btn-sm" href="/register" onClick={() => setOpen(false)}>Register</Link></>)}
         </div>
